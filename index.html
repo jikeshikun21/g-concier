@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G-コンシェル｜香川県高松市のエクステリア・外構工事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400;500;600;700&family=Noto+Serif+JP:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg: #f7f5f0;
+  --color-bg-dark: #1a1a18;
+  --color-bg-warm: #eae6dd;
+  --color-text: #2c2c28;
+  --color-text-light: #6b6b63;
+  --color-text-on-dark: #e8e4dc;
+  --color-accent: #8b7355;
+  --color-accent-light: #b59e7a;
+  --color-accent-green: #5a6e4e;
+  --color-accent-green-light: #7d9468;
+  --color-line: rgba(139,115,85,0.2);
+  --color-line-light: rgba(139,115,85,0.1);
+  --font-display: 'Cormorant Garamond', 'Noto Serif JP', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-serif-jp: 'Noto Serif JP', serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.8;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== LOADING SCREEN ===== */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+.loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.loading-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text-on-dark);
+  letter-spacing: 0.3em;
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out-expo) 0.2s forwards;
+}
+.loading-bar {
+  width: 120px;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.loading-bar::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  height: 100%;
+  width: 0;
+  background: var(--color-accent-light);
+  animation: loadBar 2s var(--ease-out-expo) forwards;
+}
+
+@keyframes loadBar {
+  to { width: 100%; }
+}
+
+/* ===== HEADER / NAVIGATION ===== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.5rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s, padding 0.4s, backdrop-filter 0.5s;
+}
+.header.scrolled {
+  background: rgba(247,245,240,0.92);
+  backdrop-filter: blur(20px);
+  padding: 1rem 3rem;
+  box-shadow: 0 1px 0 var(--color-line-light);
+}
+.header-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  font-weight: 400;
+  color: #fff;
+  transition: color 0.5s;
+}
+.header.scrolled .header-logo {
+  color: var(--color-text);
+}
+.header-logo span {
+  font-size: 0.65rem;
+  display: block;
+  letter-spacing: 0.25em;
+  font-family: var(--font-body);
+  font-weight: 300;
+  margin-top: 2px;
+  opacity: 0.7;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  font-weight: 400;
+  position: relative;
+  transition: color 0.4s;
+}
+.header.scrolled .nav-links a {
+  color: var(--color-text-light);
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 0.4s var(--ease-out-expo);
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+.nav-contact-btn {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.15em !important;
+  padding: 0.6rem 1.8rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 0;
+  transition: all 0.4s var(--ease-out-expo) !important;
+}
+.header.scrolled .nav-contact-btn {
+  border-color: var(--color-accent);
+  color: var(--color-accent) !important;
+}
+.nav-contact-btn:hover {
+  background: var(--color-accent) !important;
+  color: #fff !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* Mobile menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.hamburger span {
+  width: 28px;
+  height: 1px;
+  background: #fff;
+  transition: all 0.4s var(--ease-out-expo);
+}
+.header.scrolled .hamburger span {
+  background: var(--color-text);
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: 
+    linear-gradient(170deg, rgba(26,26,24,0.4) 0%, rgba(26,26,24,0.15) 40%, rgba(26,26,24,0.5) 100%),
+    url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1920&q=80') center/cover no-repeat;
+  transform: scale(1.08);
+  animation: heroZoom 12s var(--ease-out-quart) forwards;
+}
+@keyframes heroZoom {
+  to { transform: scale(1); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 0 2rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out-expo) 2.2s forwards;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+.hero-title {
+  font-family: var(--font-serif-jp);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  line-height: 2;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out-expo) 2.5s forwards;
+}
+.hero-title em {
+  font-style: normal;
+  font-weight: 400;
+  position: relative;
+}
+.hero-title em::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.4);
+}
+.hero-sub {
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  margin-top: 2rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out-expo) 2.8s forwards;
+  color: rgba(255,255,255,0.8);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--ease-out-expo) 3.2s forwards;
+}
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(255,255,255,0.6);
+  writing-mode: vertical-rl;
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 50px;
+  background: rgba(255,255,255,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  51% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+
+/* ===== SECTION COMMON ===== */
+.section {
+  padding: 8rem 0;
+}
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+.section-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: var(--font-serif-jp);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.section-desc {
+  font-size: 0.88rem;
+  color: var(--color-text-light);
+  line-height: 2.2;
+  max-width: 600px;
+  font-weight: 300;
+}
+
+/* ===== ABOUT / CONCEPT ===== */
+.about {
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+.about-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out-expo);
+}
+.about-image:hover img {
+  transform: scale(1.04);
+}
+.about-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line);
+  pointer-events: none;
+  transform: translate(20px, 20px);
+}
+.about-text {
+  padding: 2rem 0;
+}
+.about-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-line);
+}
+.stat-item {}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 300;
+  color: var(--color-accent);
+  line-height: 1;
+}
+.stat-number span {
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  margin-left: 2px;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+  margin-top: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  position: relative;
+  overflow: hidden;
+}
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(90,110,78,0.08) 0%, transparent 100%);
+  pointer-events: none;
+}
+.services .section-label {
+  color: var(--color-accent-light);
+}
+.services .section-title {
+  color: var(--color-text-on-dark);
+}
+.services .section-desc {
+  color: rgba(232,228,220,0.6);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+}
+.service-card {
+  position: relative;
+  aspect-ratio: 1/1.1;
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.service-card:hover .service-card-bg {
+  transform: scale(1.08);
+}
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(26,26,24,0.85) 100%);
+  transition: background 0.5s;
+}
+.service-card:hover .service-card-overlay {
+  background: linear-gradient(180deg, transparent 10%, rgba(26,26,24,0.9) 100%);
+}
+.service-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem;
+  transform: translateY(10px);
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.service-card:hover .service-card-content {
+  transform: translateY(0);
+}
+.service-card-num {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--color-accent-light);
+  margin-bottom: 0.6rem;
+}
+.service-card-title {
+  font-family: var(--font-serif-jp);
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.6rem;
+}
+.service-card-desc {
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: rgba(232,228,220,0.6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s var(--ease-out-expo) 0.1s;
+}
+.service-card:hover .service-card-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== WORKS ===== */
+.works {
+  background: var(--color-bg);
+}
+.works-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+}
+.works-more {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: gap 0.4s var(--ease-out-expo);
+}
+.works-more:hover {
+  gap: 1.2rem;
+}
+.works-more-line {
+  width: 40px;
+  height: 1px;
+  background: var(--color-accent);
+  transition: width 0.4s var(--ease-out-expo);
+}
+.works-more:hover .works-more-line {
+  width: 60px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+.work-item {
+  cursor: pointer;
+}
+.work-image {
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-bg-warm);
+}
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-expo);
+}
+.work-item:hover .work-image img {
+  transform: scale(1.05);
+}
+.work-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  padding: 0.35rem 1rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(10px);
+  color: var(--color-text);
+}
+.work-info {
+  padding: 1.2rem 0;
+}
+.work-date {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-light);
+}
+.work-title {
+  font-family: var(--font-serif-jp);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  margin-top: 0.4rem;
+  line-height: 1.6;
+}
+
+/* ===== FLOW ===== */
+.flow {
+  background: var(--color-bg-warm);
+}
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--color-line);
+}
+.flow-step {
+  text-align: center;
+  position: relative;
+  padding: 0 1rem;
+}
+.flow-step-num {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-accent);
+  background: var(--color-bg-warm);
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s var(--ease-out-expo);
+}
+.flow-step:hover .flow-step-num {
+  background: var(--color-accent);
+  color: #fff;
+}
+.flow-step-title {
+  font-family: var(--font-serif-jp);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+}
+.flow-step-desc {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+  line-height: 1.9;
+}
+
+/* ===== PARALLAX DIVIDER ===== */
+.parallax-divider {
+  height: 60vh;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.parallax-divider-bg {
+  position: absolute;
+  inset: -20%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+.parallax-divider-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,26,24,0.55);
+}
+.parallax-divider-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+.parallax-divider-content .quote {
+  font-family: var(--font-serif-jp);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  line-height: 2.4;
+}
+
+/* ===== INSTAGRAM ===== */
+.instagram {
+  background: var(--color-bg);
+  text-align: center;
+}
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 3rem;
+}
+.insta-item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-bg-warm);
+  position: relative;
+  cursor: pointer;
+}
+.insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo), opacity 0.4s;
+}
+.insta-item:hover img {
+  transform: scale(1.06);
+  opacity: 0.85;
+}
+.insta-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(26,26,24,0);
+  transition: background 0.4s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.insta-item:hover::after {
+  background: rgba(26,26,24,0.2);
+}
+.insta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  transition: gap 0.4s var(--ease-out-expo);
+}
+.insta-link:hover {
+  gap: 1.2rem;
+}
+.insta-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact {
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  position: relative;
+  overflow: hidden;
+}
+.contact::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(ellipse, rgba(90,110,78,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.contact .section-label {
+  color: var(--color-accent-light);
+}
+.contact .section-title {
+  color: var(--color-text-on-dark);
+}
+.contact-desc {
+  font-size: 0.88rem;
+  color: rgba(232,228,220,0.6);
+  line-height: 2.2;
+  margin-top: 1.5rem;
+}
+.contact-info {
+  margin-top: 3rem;
+}
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.contact-info-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--color-accent-light);
+  min-width: 80px;
+  padding-top: 2px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.contact-info-value {
+  font-size: 0.88rem;
+  color: rgba(232,228,220,0.8);
+  line-height: 1.8;
+}
+.contact-info-value.phone {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--color-text-on-dark);
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: all 0.4s var(--ease-out-expo);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.contact-btn:hover::before {
+  transform: scaleX(1);
+}
+.contact-btn span {
+  position: relative;
+  z-index: 1;
+}
+.contact-btn:hover {
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.contact-btn.primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.contact-btn.primary::before {
+  background: var(--color-accent-green);
+}
+.contact-btn.line-btn {
+  background: #06C755;
+  border-color: #06C755;
+  color: #fff;
+}
+.contact-btn.line-btn::before {
+  background: #05a647;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #111110;
+  color: rgba(232,228,220,0.4);
+  padding: 3rem;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  color: rgba(232,228,220,0.6);
+}
+.footer-copy {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+}
+
+/* ===== PLACEHOLDER IMAGES ===== */
+.placeholder-img {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-bg-warm) 0%, #d4cfc4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .flow-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .flow-steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1.2rem 1.5rem;
+  }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  
+  .section-inner, .contact-inner {
+    padding: 0 1.5rem;
+  }
+  .section {
+    padding: 5rem 0;
+  }
+  
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .about-image::after {
+    transform: translate(10px, 10px);
+  }
+  
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-card {
+    aspect-ratio: 16/9;
+  }
+  
+  .works-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .flow-steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .footer-inner {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .parallax-divider-bg {
+    background-attachment: scroll;
+  }
+}
+
+/* ===== GRAIN TEXTURE OVERLAY ===== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+@media (hover: hover) {
+  .work-item, .service-card, .insta-item {
+    cursor: pointer;
+  }
+}
+
+/* ===== SCROLL PROGRESS ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-accent);
+  z-index: 10000;
+  transition: width 0.1s linear;
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">G-CONCIER</div>
+  <div class="loading-bar"></div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Header -->
+<header class="header" id="header">
+  <a href="/" class="header-logo">
+    G-CONCIER
+    <span>EXTERIOR DESIGN</span>
+  </a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#about">Concept</a></li>
+      <li><a href="#services">Service</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#flow">Flow</a></li>
+      <li><a href="#contact" class="nav-contact-btn">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Exterior Design Since 2002</p>
+    <h1 class="hero-title">
+      暮らしを彩る、<em>空間</em>をつくる。
+    </h1>
+    <p class="hero-sub">香川県高松市で23年。地域に愛されるエクステリア専門店</p>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- About / Concept -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80" alt="エクステリアデザインイメージ">
+      </div>
+      <div class="about-text">
+        <div class="reveal">
+          <p class="section-label">Concept</p>
+          <h2 class="section-title">住まいの「顔」を<br>デザインする。</h2>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="section-desc">
+            お庭・外構・門まわり・駐車スペースなど、住まいを彩る空間づくりを通じて、多くのお客様に「安心」と「満足」をお届けしています。<br><br>
+            地域に密着したエクステリア専門店として地元の気候や土地の特性を熟知し、お客様の暮らしに寄り添ったご提案を行っています。大手にはできないきめ細やかな対応とスピーディーなフォロー体制が私たちの強みです。
+          </p>
+        </div>
+        <div class="about-stats reveal reveal-delay-2">
+          <div class="stat-item">
+            <div class="stat-number">23<span>年</span></div>
+            <div class="stat-label">地元での実績</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">80<span>件+</span></div>
+            <div class="stat-label">年間施工実績</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Service</p>
+      <h2 class="section-title">理想の住まいを<br>カタチにする。</h2>
+      <p class="section-desc">小さなリフォームから大規模な外構工事まで、どんなご要望にも柔軟に対応いたします。</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=75')"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-num">01</div>
+          <h3 class="service-card-title">外構・エクステリア</h3>
+          <p class="service-card-desc">門まわり、アプローチ、フェンスなど住まいの顔となる外構全般を美しくデザインします。</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1598902108854-d1446614b0b5?w=600&q=75')"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-num">02</div>
+          <h3 class="service-card-title">お庭づくり</h3>
+          <p class="service-card-desc">植栽計画からテラス・デッキの設計まで、くつろぎの空間をトータルプロデュース。</p>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-card-bg" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=75')"></div>
+        <div class="service-card-overlay"></div>
+        <div class="service-card-content">
+          <div class="service-card-num">03</div>
+          <h3 class="service-card-title">駐車スペース</h3>
+          <p class="service-card-desc">カーポート・土間コンクリートなど、機能性とデザイン性を両立した駐車空間。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Parallax Divider -->
+<div class="parallax-divider">
+  <div class="parallax-divider-bg" style="background: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80') center/cover no-repeat fixed;"></div>
+  <div class="parallax-divider-overlay"></div>
+  <div class="parallax-divider-content reveal">
+    <p class="quote">
+      「地元に愛されるお店」を目指して<br>
+      一つひとつの現場を、丁寧に。
+    </p>
+  </div>
+</div>
+
+<!-- Works -->
+<section class="section works" id="works">
+  <div class="section-inner">
+    <div class="works-header">
+      <div class="reveal">
+        <p class="section-label">Works</p>
+        <h2 class="section-title">施工事例</h2>
+      </div>
+      <a href="#" class="works-more reveal">
+        <span>VIEW ALL</span>
+        <div class="works-more-line"></div>
+      </a>
+    </div>
+    <div class="works-grid">
+      <div class="work-item reveal">
+        <div class="work-image">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=75" alt="施工事例">
+          <div class="work-tag">テラス・デッキ</div>
+        </div>
+        <div class="work-info">
+          <p class="work-date">2026.01.15</p>
+          <h3 class="work-title">直線美と素材が調和する、上質モダン外構</h3>
+        </div>
+      </div>
+      <div class="work-item reveal reveal-delay-1">
+        <div class="work-image">
+          <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=75" alt="施工事例">
+          <div class="work-tag">照明</div>
+        </div>
+        <div class="work-info">
+          <p class="work-date">2025.11.13</p>
+          <h3 class="work-title">重厚感と上質さを兼ね備えたエクステリア</h3>
+        </div>
+      </div>
+      <div class="work-item reveal">
+        <div class="work-image">
+          <img src="https://images.unsplash.com/photo-1600607687644-c7f34c5fad6f?w=700&q=75" alt="施工事例">
+          <div class="work-tag">アプローチ</div>
+        </div>
+        <div class="work-info">
+          <p class="work-date">2025.11.11</p>
+          <h3 class="work-title">アプローチで魅せるこだわりの外構</h3>
+        </div>
+      </div>
+      <div class="work-item reveal reveal-delay-1">
+        <div class="work-image">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18f6b9ff3?w=700&q=75" alt="施工事例">
+          <div class="work-tag">フェンス</div>
+        </div>
+        <div class="work-info">
+          <p class="work-date">2025.10.16</p>
+          <h3 class="work-title">家族が集う、やさしいモダン外構</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Flow -->
+<section class="section flow" id="flow">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <div class="reveal">
+        <p class="section-label" style="text-align:center;">Flow</p>
+        <h2 class="section-title" style="text-align:center;">ご相談からお引渡しまで</h2>
+        <p class="section-desc" style="margin: 0 auto; text-align:center;">お客様の理想を丁寧にヒアリングし、最適なプランをご提案いたします。</p>
+      </div>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-step-num">01</div>
+        <h3 class="flow-step-title">お問い合わせ</h3>
+        <p class="flow-step-desc">お電話・LINE・メールでお気軽にご相談ください</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-step-num">02</div>
+        <h3 class="flow-step-title">現地調査</h3>
+        <p class="flow-step-desc">ご自宅にお伺いし、敷地の状況を確認いたします</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-step-num">03</div>
+        <h3 class="flow-step-title">プラン・お見積り</h3>
+        <p class="flow-step-desc">ご要望をもとにプランと見積書をご提案します</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-3">
+        <div class="flow-step-num">04</div>
+        <h3 class="flow-step-title">ご契約・着工</h3>
+        <p class="flow-step-desc">プランにご納得いただいた後、施工を開始します</p>
+      </div>
+      <div class="flow-step reveal">
+        <div class="flow-step-num">05</div>
+        <h3 class="flow-step-title">お引渡し</h3>
+        <p class="flow-step-desc">完成後もアフターフォローで安心をお届けします</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram -->
+<section class="section instagram" id="instagram">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Instagram</p>
+      <h2 class="section-title">日々の施工風景</h2>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item reveal">
+        <img src="https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?w=400&q=70" alt="Instagram">
+      </div>
+      <div class="insta-item reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70" alt="Instagram">
+      </div>
+      <div class="insta-item reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=400&q=70" alt="Instagram">
+      </div>
+      <div class="insta-item reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=70" alt="Instagram">
+      </div>
+    </div>
+    <a href="https://instagram.com/g_concier" target="_blank" class="insta-link reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="2" width="20" height="20" rx="5"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="17.5" cy="6.5" r="1.5"/>
+      </svg>
+      <span>@g_concier</span>
+      <span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="reveal">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">お気軽にご相談ください</h2>
+        <p class="contact-desc">
+          エクステリア・外構のことなら、G-コンシェルにお任せください。<br>
+          小さなご相談から承ります。まずはお気軽にお問い合わせを。
+        </p>
+      </div>
+      <div class="contact-info reveal reveal-delay-1">
+        <div class="contact-info-item">
+          <span class="contact-info-label">Address</span>
+          <span class="contact-info-value">〒761-0113<br>香川県高松市屋島西町2485-21 102号</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-label">Tel</span>
+          <span class="contact-info-value phone">087-816-3306</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-actions reveal reveal-delay-2">
+      <a href="tel:0878163306" class="contact-btn primary">
+        <span>📞  お電話でのお問い合わせ</span>
+      </a>
+      <a href="mailto:info@g-concier.net" class="contact-btn">
+        <span>✉  メールでのお問い合わせ</span>
+      </a>
+      <a href="https://lin.ee/bobaLJF" class="contact-btn line-btn">
+        <span>💬  LINEでのお問い合わせ</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">G-CONCIER</div>
+    <p class="footer-copy">© 2026 株式会社 G-コンシェル All Rights Reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Loading screen
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loadingScreen').classList.add('hidden');
+  }, 2200);
+});
+
+// Header scroll behavior
+const header = document.getElementById('header');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > 80) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+  lastScroll = currentScroll;
+  
+  // Scroll progress
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const scrolled = (winScroll / height) * 100;
+  document.getElementById('scrollProgress').style.width = scrolled + '%';
+});
+
+// Reveal on scroll
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -60px 0px'
+});
+revealElements.forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Parallax effect on hero
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero-bg');
+  const scroll = window.pageYOffset;
+  if (scroll < window.innerHeight) {
+    hero.style.transform = `scale(${1 + scroll * 0.0001}) translateY(${scroll * 0.3}px)`;
+  }
+});
+</script>
+</body>
+</html>
